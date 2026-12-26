@@ -1,0 +1,42 @@
+.project {
+  min-width: 0;
+}
+
+.project-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border-top: 8px solid var(--amber);
+  border-radius: 4px;
+  background: var(--bg-deep);
+  color: var(--text-soft);
+}
+
+.project h3 {
+  margin-top: 16px;
+}
+
+.project-description {
+  max-width: 60ch;
+  margin-top: 6px;
+  color: var(--text-soft);
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 10px;
+}

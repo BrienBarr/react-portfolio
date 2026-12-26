@@ -1,18 +1,17 @@
 [
   {
     "projectName": "Food Drinks Jokes",
-    "image": "./assets/images/proj1.png",
+    "image": "assets/images/proj1.png",
+    "description": "Pick a meal and a drink to go with it, or roll the dice. Comes with a joke of the day. Built by a team of three.",
     "deployed": "https://devoyno.github.io/food_drinks_jokes/",
-    "repoHost": "GitHub",
-    "repoName": "Devoyno/food_drinks_jokes",
     "repository": "https://github.com/Devoyno/food_drinks_jokes"
   },
   {
     "projectName": "Employee Directory",
-    "image": "./assets/images/employee-directory.png",
+    "image": "assets/images/employee-directory.png",
+    "description": "Filter a staff list by first or last name, then sort the results.",
+    "tech": ["React", "JavaScript", "Bootstrap"],
     "deployed": "https://brienbarr.github.io/employee-directory/",
-    "repoHost": "GitHub",
-    "repoName": "BrienBarr/employee-directory",
     "repository": "https://github.com/BrienBarr/employee-directory"
   }
 ]
