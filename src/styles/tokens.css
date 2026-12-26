@@ -1,0 +1,17 @@
+:root {
+  color-scheme: dark;
+
+  --bg: #252a36;
+  --bg-deep: #191d27;
+  --line: #353c4c;
+  --text: #eceef4;
+  --text-soft: #c5cad8;
+  --amber: #f3b84b;
+  --coral: #ef8573;
+  --teal: #7fc4b8;
+  --blue: #9db4f0;
+  --ink: #14171f;
+
+  --font-heading: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+}
