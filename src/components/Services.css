@@ -1,0 +1,34 @@
+.services {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.services-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 16px 40px;
+  padding-block: 52px;
+}
+
+.services p {
+  max-width: 60ch;
+}
+
+.services-contact {
+  margin-top: 14px;
+}
+
+.services a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.services a:focus-visible {
+  outline-color: var(--ink);
+}
+
+@media (max-width: 759px) {
+  .services-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

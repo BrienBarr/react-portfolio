@@ -1,0 +1,17 @@
+.contact {
+  background: var(--bg-deep);
+}
+
+.contact-email {
+  margin-top: 16px;
+  font-size: 1.25rem;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}

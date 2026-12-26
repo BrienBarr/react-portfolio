@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import App from "./App.jsx";
 
 describe("App", () => {
@@ -41,5 +41,63 @@ describe("App", () => {
 
   test("the phone number is not published", () => {
     expect(document.body.textContent).not.toMatch(/317\D*910\D*6049/);
+  });
+
+  test("sections appear in order", () => {
+    expect(
+      screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)
+    ).toEqual([
+      "Experience",
+      "Selected work",
+      "Skills",
+      "What I can help with",
+      "About",
+      "Contact",
+    ]);
+  });
+
+  test("every in-page link points to a section that exists", () => {
+    const anchors = [...document.querySelectorAll('a[href^="#"]')];
+    expect(anchors.length).toBeGreaterThanOrEqual(5);
+    for (const anchor of anchors) {
+      const id = anchor.getAttribute("href").slice(1);
+      expect(document.getElementById(id), id).not.toBeNull();
+    }
+  });
+
+  test("contact links go to Brien's profiles and inbox", () => {
+    const contact = within(screen.getByRole("region", { name: "Contact" }));
+    expect(contact.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/in/brien-barr/"
+    );
+    expect(contact.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+      "href",
+      "https://github.com/BrienBarr"
+    );
+    expect(
+      contact.getByRole("link", { name: "brien.barr3320@gmail.com" })
+    ).toHaveAttribute("href", "mailto:brien.barr3320@gmail.com");
+  });
+
+  test("clients can email about a role or project", () => {
+    expect(
+      screen.getByRole("link", { name: "Email me about a role or project" })
+    ).toHaveAttribute("href", "mailto:brien.barr3320@gmail.com");
+  });
+
+  test("skills are grouped", () => {
+    const skills = within(screen.getByRole("region", { name: "Skills" }));
+    expect(skills.getAllByRole("term").map((t) => t.textContent)).toEqual([
+      "Languages",
+      "Frontend",
+      "Backend",
+      "Platforms",
+      "Tools",
+      "Design",
+    ]);
+    expect(
+      skills.getByText("Node.js, NestJS, RESTful APIs, PostgreSQL")
+    ).toBeInTheDocument();
   });
 });

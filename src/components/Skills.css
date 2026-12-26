@@ -1,0 +1,19 @@
+.skills {
+  background: var(--bg-deep);
+}
+
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px 40px;
+  margin: 28px 0 0;
+}
+
+.skills-list dt {
+  font-weight: 600;
+}
+
+.skills-list dd {
+  margin: 2px 0 0;
+  color: var(--text-soft);
+}
