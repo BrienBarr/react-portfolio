@@ -101,3 +101,16 @@ describe("App", () => {
     ).toBeInTheDocument();
   });
 });
+
+test("an old About link lands on the About section", () => {
+  const scrolledTo = [];
+  Element.prototype.scrollIntoView = function () {
+    scrolledTo.push(this.id);
+  };
+  window.history.replaceState(null, "", "#/about");
+  render(<App />);
+  expect(window.location.hash).toBe("#about");
+  expect(scrolledTo).toEqual(["about"]);
+  delete Element.prototype.scrollIntoView;
+  window.history.replaceState(null, "", "/");
+});

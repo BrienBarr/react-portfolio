@@ -61,6 +61,17 @@ describe("installLegacyRoutes", () => {
     expect(scrolledTo).toEqual(["work"]);
   });
 
+  test.each(["reload", "back_forward"])(
+    "leaves the scroll position to the browser on %s",
+    (type) => {
+      window.performance.getEntriesByType = () => [{ type }];
+      window.history.replaceState(null, "", "#work");
+      cleanup = installLegacyRoutes();
+      delete window.performance.getEntriesByType;
+      expect(scrolledTo).toEqual([]);
+    }
+  );
+
   test("leaves other hashes alone", () => {
     cleanup = installLegacyRoutes();
     visit("#/other");

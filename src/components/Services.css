@@ -27,7 +27,7 @@
   outline-color: var(--ink);
 }
 
-@media (max-width: 759px) {
+@media (max-width: 47.49em) {
   .services-inner {
     grid-template-columns: minmax(0, 1fr);
   }

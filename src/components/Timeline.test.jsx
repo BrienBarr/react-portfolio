@@ -36,6 +36,14 @@ describe("Timeline", () => {
     });
   });
 
+  test("separates the title from the employer for screen readers", () => {
+    const { container } = render(
+      <Timeline roles={roles} startYear={2002} endYear={2026} />
+    );
+    const texts = container.querySelectorAll(".timeline-text");
+    expect(texts[3].textContent).toBe("Software engineer, Mediavine, 2021–2026");
+  });
+
   test("hides the bars and year ticks from assistive technology", () => {
     const { container } = render(
       <Timeline roles={roles} startYear={2002} endYear={2026} />

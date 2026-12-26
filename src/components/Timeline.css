@@ -75,7 +75,8 @@
   right: calc(100% - var(--bar-left) + 10px);
 }
 
-@media (min-width: 760px) {
+/* Breakpoints use em so large browser text gets the stacked layout sooner. */
+@media (min-width: 47.5em) {
   /* Still read by screen readers; the lane shows it visually. */
   .timeline-text {
     position: absolute;
@@ -87,7 +88,7 @@
   }
 }
 
-@media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 47.5em) and (prefers-reduced-motion: no-preference) {
   .timeline-bar {
     transform-origin: left;
     animation: timeline-extend 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -100,7 +101,7 @@
   }
 }
 
-@media (max-width: 759px) {
+@media (max-width: 47.49em) {
   .timeline {
     padding-block: 12px;
   }
@@ -125,6 +126,10 @@
 
   .timeline-text > * {
     display: block;
+  }
+
+  .timeline-text > .timeline-text-comma {
+    display: none;
   }
 
   .timeline-text > strong {

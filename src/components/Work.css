@@ -9,7 +9,7 @@
   margin-top: 28px;
 }
 
-@media (max-width: 759px) {
+@media (max-width: 47.49em) {
   .work-grid {
     grid-template-columns: minmax(0, 1fr);
   }

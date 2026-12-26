@@ -50,6 +50,7 @@ function TimelineRow({ role, position }) {
       </div>
       <p className="timeline-text">
         <strong>{role.title}</strong>
+        <span className="timeline-text-comma">, </span>
         <span>
           {role.employer}, {years}
         </span>
