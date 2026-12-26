@@ -1,0 +1,133 @@
+.timeline {
+  --track-width: 180px;
+
+  padding-block: 20px 28px;
+  background: var(--bg-deep);
+}
+
+.timeline-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-left: var(--track-width);
+  padding-bottom: 8px;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: var(--track-width) 1fr;
+  align-items: center;
+  min-height: 56px;
+  border-top: 1px solid var(--line);
+}
+
+.timeline-track {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.timeline-lane {
+  position: relative;
+  height: 40px;
+}
+
+.timeline-bar {
+  position: absolute;
+  inset-block: 0;
+  left: var(--bar-left);
+  width: var(--bar-width);
+  border-radius: 4px;
+  background: var(--bar-color);
+}
+
+.timeline-label {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.timeline-label-years {
+  font-weight: 400;
+}
+
+.timeline-label-inside {
+  left: calc(var(--bar-left) + 12px);
+  color: var(--ink);
+}
+
+.timeline-label-right {
+  left: calc(var(--bar-left) + var(--bar-width) + 10px);
+}
+
+.timeline-label-left {
+  right: calc(100% - var(--bar-left) + 10px);
+}
+
+@media (min-width: 760px) {
+  /* Still read by screen readers; the lane shows it visually. */
+  .timeline-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .timeline-bar {
+    transform-origin: left;
+    animation: timeline-extend 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@keyframes timeline-extend {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 759px) {
+  .timeline {
+    padding-block: 12px;
+  }
+
+  .timeline-axis,
+  .timeline-lane {
+    display: none;
+  }
+
+  .timeline-row {
+    display: block;
+    margin-block: 16px;
+    padding-left: 14px;
+    border-top: 0;
+    border-left: 6px solid var(--bar-color);
+    min-height: 0;
+  }
+
+  .timeline-track {
+    color: var(--text-soft);
+  }
+
+  .timeline-text > * {
+    display: block;
+  }
+
+  .timeline-text > strong {
+    font-weight: 600;
+  }
+}

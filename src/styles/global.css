@@ -78,3 +78,7 @@ a:focus-visible {
 .button:hover {
   background: var(--text);
 }
+
+.section {
+  padding-block: 64px;
+}
